@@ -1,10 +1,16 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useSphere } from '@react-three/cannon';
-import { ThreeEvent } from '@react-three/fiber';
+import { useEffect } from 'react';
+import { type PublicApi, useSphere } from '@react-three/cannon';
+import type { ThreeEvent } from '@react-three/fiber';
+import type { Mesh } from 'three';
 
-export default function Ball({ position }: { position: [number, number, number] }) {
+interface BallProps {
+    position: [number, number, number];
+    onApiReady?: (api: PublicApi) => void;
+}
+
+export default function Ball({ position, onApiReady }: BallProps) {
     const [ref, api] = useSphere(() => ({
         mass: 1,
         position,
@@ -13,18 +19,38 @@ export default function Ball({ position }: { position: [number, number, number] 
         angularDamping: 0.5
     }));
 
-    const shoot = (e: ThreeEvent<PointerEvent>) => {
+    useEffect(() => {
+        if (onApiReady) {
+            onApiReady(api);
+        }
+    }, [api, onApiReady]);
+
+    const shoot = (e: ThreeEvent<MouseEvent>) => {
         e.stopPropagation();
-        // Simple shooting logic: apply impulse towards the goal (negative Z)
-        // Add some randomness and upward force
         api.applyImpulse(
             [(Math.random() - 0.5) * 5, 5 + Math.random() * 5, -15],
             [0, 0, 0]
         );
     };
 
+    const handlePointerOver = () => {
+        document.body.style.cursor = 'pointer';
+    };
+
+    const handlePointerOut = () => {
+        document.body.style.cursor = 'auto';
+    };
+
     return (
-        <mesh ref={ref as any} castShadow receiveShadow onClick={shoot} onPointerOver={() => document.body.style.cursor = 'pointer'} onPointerOut={() => document.body.style.cursor = 'auto'}>
+        // biome-ignore lint/a11y/noStaticElementInteractions: Three.js mesh is interactive
+        <mesh
+            ref={ref as React.RefObject<Mesh>}
+            castShadow
+            receiveShadow
+            onClick={shoot}
+            onPointerOver={handlePointerOver}
+            onPointerOut={handlePointerOut}
+        >
             <sphereGeometry args={[0.2, 32, 32]} />
             <meshStandardMaterial color="white" />
             <meshStandardMaterial color="black" wireframe />
