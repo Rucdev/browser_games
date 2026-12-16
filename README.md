@@ -9,21 +9,32 @@ calculator/     電卓
 makai-runner/   魔界ランナー（横スクロールアクション）
 memory/         神経衰弱
 othello/        オセロ（CPU対戦）
-soccer/         PK Game（three.js / cannon-es / three-vrm を CDN から読み込み）
+soccer/         PK Game（three.js / cannon-es / three-vrm）
 tetris/         テトリス
 ```
 
 各フォルダのエントリポイントは `index.html` で、参照はすべて相対パスです。
 
-## ローカルで遊ぶ
+## ビルド
 
-ES Modules を使うので `file://` ではなく HTTP サーバー経由で開いてください。
+各ゲームの JS は esbuild で 1 ファイルにバンドルしてから配信します。
+three.js などの npm パッケージもバンドルに含まれるので、外部 CDN へのリクエストは発生しません。
 
 ```bash
-python3 -m http.server 8000
-# http://localhost:8000/tetris/ などを開く
+bun install
+bun run build     # dist/<game>/ に出力
+```
+
+game-portal には `dist/<game>/` の中身をアップロードします（`kind: html`）。
+
+## ローカルで遊ぶ
+
+```bash
+bun run dev       # ビルドして http://localhost:8000/<game>/ で配信、変更を監視
 ```
 
 ## ゲームの追加
 
 リポジトリ直下に `<name>/index.html` を作り、CSS/JS/アセットもすべてそのフォルダ内に置く。
+`index.html` が `<script src>` で読み込むローカルの JS がバンドルのエントリになります。
+npm パッケージは `bun add <pkg>` してから普通に `import` すればバンドルされます。
