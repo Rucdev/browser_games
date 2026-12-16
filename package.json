@@ -1,0 +1,17 @@
+{
+  "name": "browser-games",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --serve"
+  },
+  "dependencies": {
+    "@pixiv/three-vrm": "3.4.4",
+    "cannon-es": "0.20.0",
+    "three": "0.181.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
