@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>神経衰弱</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🎴 神経衰弱ゲーム 🎴</h1>
+
+  <div class="game-info">
+    <div class="info-item">ペア数: <span id="pairs">0</span> / <span id="total-pairs">8</span></div>
+    <div class="info-item">手数: <span id="moves">0</span></div>
+    <div class="info-item">時間: <span id="time">0</span>秒</div>
+  </div>
+
+  <div class="game-board" id="board"></div>
+
+  <div class="controls">
+    <button type="button" id="new-game">新しいゲーム</button>
+  </div>
+
+  <div class="modal hidden" id="win-modal">
+    <div class="modal-content">
+      <h2>🎉 おめでとうございます！ 🎉</h2>
+      <p id="win-message"></p>
+      <button type="button" id="play-again">もう一度プレイ</button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PK Game</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
+    canvas { display: block; }
+    .hud { position: absolute; color: #fff; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+    #title { top: 20px; left: 20px; }
+    #title h1 { margin: 0 0 4px; }
+    #scoreboard { top: 20px; right: 20px; text-align: right; }
+    #scoreboard h2 { margin: 0; font-size: 32px; }
+    #reset { pointer-events: auto; margin-top: 10px; padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    #goal-text {
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      font-size: 80px; font-weight: bold; color: #ffd700;
+      text-shadow: 0 0 20px #ffd700, 0 0 40px #ffa500;
+      animation: pulse 0.5s ease-in-out infinite alternate;
+    }
+    #loading { top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 20px; }
+    .hidden { display: none; }
+    @keyframes pulse {
+      from { transform: translate(-50%, -50%) scale(1); }
+      to   { transform: translate(-50%, -50%) scale(1.1); }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/",
+        "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.4.4/lib/three-vrm.module.min.js",
+        "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="hud" id="title">
+    <h1>PK Game</h1>
+    <p>ボールをクリックしてシュート！</p>
+  </div>
+  <div class="hud" id="scoreboard">
+    <h2>Score: <span id="score">0</span></h2>
+    <button type="button" id="reset">ボールを戻す</button>
+  </div>
+  <div class="hud hidden" id="goal-text">GOAL!</div>
+  <div class="hud" id="loading">Loading...</div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

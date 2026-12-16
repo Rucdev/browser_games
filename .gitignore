@@ -1,25 +1,3 @@
-# Dependencies
-node_modules
-bun.lockb
-
-# Next.js
-.next
-out
-
-# Build outputs
-dist
-
-# Environment variables
-.env
-.env.local
-.env*.local
-
-# Debug logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-bun-debug.log*
-
 # OS
 .DS_Store
 *.swp
@@ -30,5 +8,5 @@ bun-debug.log*
 .vscode
 .idea
 
-# Testing
-coverage
+# Logs
+*.log

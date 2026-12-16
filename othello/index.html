@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>オセロ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>⚫⚪ オセロ ⚪⚫</h1>
+
+  <div class="game-info">
+    <div class="info-item">黒（あなた）: <span id="black-count">2</span></div>
+    <div class="info-item">白（コンピュータ）: <span id="white-count">2</span></div>
+    <div class="info-item" id="status"></div>
+  </div>
+
+  <div class="game-board" id="board"></div>
+
+  <div class="controls">
+    <button type="button" id="new-game">新しいゲーム</button>
+  </div>
+
+  <div class="modal hidden" id="result-modal">
+    <div class="modal-content">
+      <h2>ゲーム終了</h2>
+      <p class="score" id="final-score"></p>
+      <p class="result" id="result-text"></p>
+      <button type="button" id="play-again">もう一度プレイ</button>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
