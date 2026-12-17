@@ -9,6 +9,7 @@ calculator/     電卓
 makai-runner/   魔界ランナー（横スクロールアクション）
 memory/         神経衰弱
 othello/        オセロ（CPU対戦）
+route_desk/     ROUTE DESK 経路受付デスク（BGP 経路を審査する書類チェックゲーム）
 soccer/         PK Game（three.js / cannon-es / three-vrm）
 tetris/         テトリス
 ```
